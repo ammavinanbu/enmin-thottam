@@ -304,7 +304,8 @@ export default function Sidebar({ data, initialLanguage = 'ta', children }: Side
           ${open ? "w-80 p-4" : "w-0 p-0 overflow-hidden"}
         `}
         style={{ 
-          background: '#121212', 
+        //  background: '#121212', 
+          background: '#000000',
           borderRight: '1px solid #27272a'
         }}
       >
@@ -339,7 +340,7 @@ export default function Sidebar({ data, initialLanguage = 'ta', children }: Side
                 <button
                   onClick={handleLanguageChange}
                   disabled={isPending}
-                  className="cursor-pointer text-sm px-3 py-2 bg-[#00ffff] hover:bg-[#00cccc] disabled:bg-[#00c0c0] disabled:cursor-not-allowed text-white rounded-md transition-colors font-medium flex items-center justify-center gap-2"
+                  className="cursor-pointer text-sm px-3 py-2 bg-[#00e6e6] hover:bg-[#00cccc] disabled:bg-[#00c0c0] disabled:cursor-not-allowed text-white rounded-md transition-colors font-medium flex items-center justify-center gap-2"
                 >
                   <Globe className="w-4 h-4" style={{ color: '#000000' }} />
                   <span className = "" style={{ color: '#000000' }}>{language === 'ta' ? 'English' : 'தமிழ்'}</span>
