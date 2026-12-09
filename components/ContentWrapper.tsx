@@ -46,7 +46,6 @@ export function ContentWrapper({ result, language: serverLanguage }: ContentWrap
     email: { ta: 'மின்னஞ்சல்', en: 'Email', url: 'mailto:anbaithodarbukoll@gmail.com' },
     github: { ta: 'கிட்ஹப்', en: 'GitHub', url: 'https://github.com/ammavinanbu/enmin-thottam' },
     youtube: { ta: 'வலையொளி', en: 'YouTube', url: 'https://www.youtube.com/@ammavin_anbu' },
-    instagram: { ta: 'படவரி', en: 'Instagram', url: 'https://instagram.com/anbu._.03' },
   };
 
   const links = Object.values(footer);
@@ -96,75 +95,28 @@ export function ContentWrapper({ result, language: serverLanguage }: ContentWrap
           
         {/* Mobile */}
         <div className="flex flex-col items-center gap-2 text-sm mb-3 md:hidden">
-          {serverLanguage === 'en' ? (
-            // English: grid layout
-            <>
-              <div className="flex items-center gap-2">
-                <a href={links[0].url}
-                  className="transition-colors hover:underline underline-offset-6"
-                  style={{ color: 'var(--text-muted)' }}
-                  onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--text-main)'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--text-muted)'; }}
-                >{links[0][serverLanguage]}</a>
-                <span className="opacity-40">•</span>
-                <a href={links[1].url} target="_blank" rel="noopener noreferrer"
-                  className="transition-colors hover:underline underline-offset-6"
-                  style={{ color: 'var(--text-muted)' }}
-                  onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--text-main)'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--text-muted)'; }}
-                >{links[1][serverLanguage]}</a>
-              </div>
-              <div className="flex items-center gap-2">
-                <a href={links[2].url} target="_blank" rel="noopener noreferrer"
-                  className="transition-colors hover:underline underline-offset-6"
-                  style={{ color: 'var(--text-muted)' }}
-                  onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--text-main)'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--text-muted)'; }}
-                >{links[2][serverLanguage]}</a>
-                <span className="opacity-40">•</span>
-                <a href={links[3].url} target="_blank" rel="noopener noreferrer"
-                  className="transition-colors hover:underline underline-offset-6"
-                  style={{ color: 'var(--text-muted)' }}
-                  onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--text-main)'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--text-muted)'; }}
-                >{links[3][serverLanguage]}</a>
-              </div>
-            </>
-          ) : (
-            // Tamil: grid layout with centered bullets
-            <>
-              <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
-                <a href={links[3].url}
-                  className="transition-colors hover:underline text-right underline-offset-6"
-                  style={{ color: 'var(--text-muted)' }}
-                  onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--text-main)'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--text-muted)'; }}
-                >{links[3][serverLanguage]}</a>
-                <span className="opacity-40 text-center">•</span>
-                <a href={links[1].url} target="_blank" rel="noopener noreferrer"
-                  className="transition-colors hover:underline text-left underline-offset-6"
-                  style={{ color: 'var(--text-muted)' }}
-                  onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--text-main)'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--text-muted)'; }}
-                >{links[1][serverLanguage]}</a>
-              </div>
-              <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
-                <a href={links[2].url} target="_blank" rel="noopener noreferrer"
-                  className="transition-colors hover:underline text-right underline-offset-6"
-                  style={{ color: 'var(--text-muted)' }}
-                  onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--text-main)'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--text-muted)'; }}
-                >{links[2][serverLanguage]}</a>
-                <span className="opacity-40 text-center">•</span>
-                <a href={links[0].url} target="_blank" rel="noopener noreferrer"
-                  className="transition-colors hover:underline text-left underline-offset-6"
-                  style={{ color: 'var(--text-muted)' }}
-                  onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--text-main)'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--text-muted)'; }}
-                >{links[0][serverLanguage]}</a>
-              </div>
-            </>
-          )}
+            <div className="flex items-center gap-2">
+              <a href={links[0].url}
+                className="transition-colors hover:underline underline-offset-6"
+                style={{ color: 'var(--text-muted)' }}
+                onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--text-main)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--text-muted)'; }}
+              >{links[0][serverLanguage]}</a>
+              <span className="opacity-40">•</span>
+              <a href={links[1].url} target="_blank" rel="noopener noreferrer"
+                className="transition-colors hover:underline underline-offset-6"
+                style={{ color: 'var(--text-muted)' }}
+                onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--text-main)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--text-muted)'; }}
+              >{links[1][serverLanguage]}</a>
+              <span className="opacity-40">•</span>
+              <a href={links[2].url} target="_blank" rel="noopener noreferrer"
+                className="transition-colors hover:underline underline-offset-6"
+                style={{ color: 'var(--text-muted)' }}
+                onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--text-main)'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--text-muted)'; }}
+              >{links[2][serverLanguage]}</a>
+            </div>
         </div>
         <div className="text-sm mb-3 opacity-80 md:hidden text-center">© {displayYear} {rights}</div>
         
