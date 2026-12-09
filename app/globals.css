@@ -20,7 +20,7 @@
   --bg-sidebar: #121212;
   --text-main: #ededed;
   --text-muted: #94a3b8;
-  --text-bold: #00ffff;
+  --text-bold: #00f0f0;
   --border: #27272a;
   --popup-border: rgba(255, 255, 255, 0.3);
   --popup-shadow: 0 4px 12px rgba(255, 255, 255, 0.15);
@@ -206,23 +206,27 @@ main::-webkit-scrollbar-thumb:hover {
 }
 
 .prose a {
-  color: #00b6f9;
+  color: #0088cc;
   font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .prose a:hover {
   color: #808080;
-  text-decoration: underline;
+  
 }
 
 :root:not(.dark) .prose a {
   color: #0077bb;
   font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 :root:not(.dark) .prose a:hover {
   color: #808080;
-  text-decoration: underline;
+  
 }
 
 .prose strong {
