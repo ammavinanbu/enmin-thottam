@@ -45,7 +45,7 @@ export function ContentWrapper({ result, language: serverLanguage }: ContentWrap
   const footer = {
     email: { ta: 'மின்னஞ்சல்', en: 'Email', url: 'mailto:anbaithodarbukoll@gmail.com' },
     github: { ta: 'கிட்ஹப்', en: 'GitHub', url: 'https://github.com/ammavinanbu/enmin-thottam' },
-    youtube: { ta: 'வலையொளி', en: 'YouTube', url: 'https://www.youtube.com/@anbu_eerili' },
+    youtube: { ta: 'வலையொளி', en: 'YouTube', url: 'https://www.youtube.com/@ammavin_anbu' },
     instagram: { ta: 'படவரி', en: 'Instagram', url: 'https://instagram.com/anbu._.03' },
   };
 
