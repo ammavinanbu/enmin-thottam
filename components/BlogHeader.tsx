@@ -55,7 +55,7 @@ export default function BlogHeader({
     const num = readingTime.match(/\d+/)?.[0] || '';
     const tamilNum = toTamilNumerals(num);
 
-    return `${tamilNum} நிமிட படிப்பு`;
+    return `${tamilNum} மணிதுளி படிப்பு`;
   };
 
   const latestUpdate = updateHistory?.[0];

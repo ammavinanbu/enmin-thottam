@@ -289,8 +289,9 @@ export async function getAllContentMeta(language: 'ta' | 'en' = 'ta'): Promise<C
       const enFm = extractFrontmatter(enPath);
       if (!enFm.title) return;
 
-      const updateHistory = extractUpdateHistory(enRaw);
-      if (updateHistory.length === 0) return; 
+      if (!enFm.publishedAt) return;
+      const extracted = extractUpdateHistory(enRaw);
+      const updateHistory = extracted.length > 0 ? extracted : [enFm.publishedAt]; 
 
       const effectiveUpdatedAt = updateHistory[0];
 
