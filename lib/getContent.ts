@@ -284,29 +284,35 @@ export async function getAllContentMeta(language: 'ta' | 'en' = 'ta'): Promise<C
   function processFile(absBase: string, href: string) {
       const enPath = `${absBase}.en.mdx`;
       if (!fs.existsSync(enPath)) return;
-
+    
       const enRaw = fs.readFileSync(enPath, 'utf-8');
       const enFm = extractFrontmatter(enPath);
-      if (!enFm.title) return;
-
-      if (!enFm.publishedAt) return;
-      const extracted = extractUpdateHistory(enRaw);
-      const updateHistory = extracted.length > 0 ? extracted : [enFm.publishedAt]; 
-
-      const effectiveUpdatedAt = updateHistory[0];
-
-      const langPath = language === 'en' ? enPath : `${absBase}.${language}.mdx`;
-      const displayFm = fs.existsSync(langPath) ? extractFrontmatter(langPath) : enFm;
+      if (!enFm.title || !enFm.publishedAt) return;
     
-      const langRaw = fs.existsSync(langPath) ? fs.readFileSync(langPath, 'utf-8') : enRaw;
-      const displayHistory = language === 'en' ? updateHistory : extractUpdateHistory(langRaw);
-
+      // English history, used only for sorting
+      const enHistory = extractUpdateHistory(enRaw);
+      const effectiveUpdatedAt = enHistory.length > 0 ? enHistory[0] : enFm.publishedAt;
+    
+      // Display language file (falls back to English if the Tamil file doesn't exist)
+      const langPath = language === 'en' ? enPath : `${absBase}.${language}.mdx`;
+      const langExists = fs.existsSync(langPath);
+      const displayFm = langExists ? extractFrontmatter(langPath) : enFm;
+      const langRaw = langExists ? fs.readFileSync(langPath, 'utf-8') : enRaw;
+    
+      // Display history comes from the display language's own file;
+      // if it has none, fall back to that file's own publishedAt
+      const langHistory = extractUpdateHistory(langRaw);
+      const displayHistory =
+        langHistory.length > 0
+          ? langHistory
+          : [displayFm.publishedAt || enFm.publishedAt];
+    
       results.push({
         title: displayFm.title || enFm.title,
         publishedAt: displayFm.publishedAt || enFm.publishedAt,
         sortKey: effectiveUpdatedAt,
         publishedSortKey: enFm.publishedAt,
-        updateHistory: displayHistory.length > 0 ? displayHistory : updateHistory,
+        updateHistory: displayHistory,
         href,
       });
     }
