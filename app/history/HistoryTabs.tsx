@@ -64,7 +64,7 @@ export default function HistoryTabs({ updatedEntries, publishedEntries, language
     if (days < 30) return `${weeks} weeks ago`;
     if (months == 1) return `${months} month ago`;
     if (days < 365) return `${months} months ago`;
-    if (year == 1) return `${years} year ago`;
+    if (years == 1) return `${years} year ago`;
     return `${years} years ago`;
   };
 
