@@ -195,15 +195,27 @@ main::-webkit-scrollbar-thumb:hover {
 }
 
 .prose ul, .prose ol {
-  margin-top: 0.8em;    /* Was 1em */
-  margin-bottom: 0.8em; /* Was 1em */
+  margin-top: 0.8em;
+  margin-bottom: 0.8em;
   padding-left: 1.4em;
 }
 
+.prose ul { list-style-type: disc; }      /* • bullets */
+.prose ol { list-style-type: decimal; }   /* 1. 2. 3. */
+
+/* nested lists */
+.prose ul ul { list-style-type: circle; }
+.prose ul ul ul { list-style-type: square; }
+.prose ol ol { list-style-type: lower-alpha; }   /* a. b. c. */
+.prose ol ol ol { list-style-type: lower-roman; } /* i. ii. iii. */
+
 .prose li {
-  margin-top: 0.3em;    /* Was 0.5em */
-  margin-bottom: 0.3em; /* Was 0.5em */
+  margin-top: 0.3em;
+  margin-bottom: 0.3em;
 }
+
+/* checkbox lists don't need a bullet */
+.prose li.task-list-item { list-style-type: none; }
 
 .prose a {
   color: #0088cc;
