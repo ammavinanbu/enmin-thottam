@@ -46,7 +46,7 @@ export default function HistoryTabs({ updatedEntries, publishedEntries, language
     if (language === 'ta') {
       if (seconds < 60) return `${toTamilNumerals(seconds.toString())} வினாடி முன்பு`;
       if (minutes < 60) return `${toTamilNumerals(minutes.toString())} மணிதுளி முன்பு`;
-      if (hours < 24) return `${toTamilNumerals(hours.toString())} மணி நேரம் முன்பு`;
+      if (hours < 24) return `${toTamilNumerals(hours.toString())} ஓரை முன்பு`;
       if (days < 7) return `${toTamilNumerals(days.toString())} நாள் முன்பு`;
       if (days < 30) return `${toTamilNumerals(weeks.toString())} கிழமை முன்பு`;
       if (days < 365) return `${toTamilNumerals(months.toString())} திங்கள் முன்பு`;
